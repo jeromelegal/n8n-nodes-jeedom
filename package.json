@@ -1,0 +1,50 @@
+{
+  "name": "n8n-nodes-jeedom",
+  "version": "0.1.0",
+  "description": "n8n community node for Jeedom",
+  "license": "MIT",
+  "homepage": "https://github.com/jeromelegal/n8n-nodes-jeedom",
+  "keywords": [
+    "n8n-community-node-package",
+    "jeedom",
+    "domotics",
+    "home-automation"
+  ],
+  "author": {
+    "name": "Garth"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jeromelegal/n8n-nodes-jeedom.git"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc -w",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/JeedomApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Jeedom/Jeedom.node.js",
+      "dist/nodes/Jeedom/JeedomTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "gulp": "^5.0.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "axios": "^1.8.0",
+    "n8n-core": "^1.80.0",
+    "n8n-workflow": "^1.80.0"
+  }
+}
